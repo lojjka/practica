@@ -1,4 +1,3 @@
-// Рендерер: чистые функции (данные -> DOM-элемент). Без innerHTML.
 const STATUS_LABELS = {
   active: "Активен", suspended: "Приостановлен", pending: "Ожидает", disabled: "Отключён",
   draft: "Черновик", deprecated: "Устарела", success: "Успешно", denied: "Отказано", failed: "Ошибка"
@@ -47,7 +46,6 @@ const dl = (rows, className) =>
     children: rows.flatMap(([k, v]) => [h("dt", { text: k }), h("dd", { children: [v instanceof Node ? v : document.createTextNode(String(v))] })])
   });
 
-// шапка карточки: ID, заголовок, статус
 const cardHeader = (id, title, status) =>
   h("header", {
     className: "card__header",
@@ -58,7 +56,6 @@ const cardItem = (kind, id, className, children) =>
 
 export const renderEmpty = (text) => h("p", { className: "empty", text });
 
-/* ---------- Пользователи ---------- */
 const COLUMNS = [
   { key: "fullName", label: "Сотрудник", sortable: true }, { key: "department", label: "Отдел", sortable: true },
   { key: "status", label: "Статус", sortable: true }, { key: "roles", label: "Роли" }, { key: "groups", label: "Группы" },
@@ -113,7 +110,6 @@ export const renderUserCard = (u, roles) =>
 
 export const renderUserCards = (users, roles) => h("ul", { className: "card-grid", children: users.map((u) => renderUserCard(u, roles)) });
 
-/* ---------- Роли ---------- */
 export const renderRoleCard = (role, users) =>
   cardItem("role", role.id, "card", [
     cardHeader(role.id, role.name, role.status),
@@ -124,7 +120,6 @@ export const renderRoleCard = (role, users) =>
 
 export const renderRolesList = (roles, users) => h("ul", { className: "card-grid", children: roles.map((r) => renderRoleCard(r, users)) });
 
-/* ---------- Аудит ---------- */
 export const renderAuditEvent = (e, users) =>
   cardItem("event", e.id, `card audit audit--${STATUS_TONE[e.result]}`, [
     cardHeader(e.id, ACTION_LABELS[e.action] ?? e.action, e.result),
@@ -136,7 +131,6 @@ export const renderAuditEvent = (e, users) =>
 export const renderAuditList = (events, users) =>
   h("ol", { className: "card-grid", children: [...events].sort((a, b) => b.occurredAt.localeCompare(a.occurredAt)).map((e) => renderAuditEvent(e, users)) });
 
-/* ---------- Детальные карточки для модального окна ---------- */
 export const userDetails = (u, roles) => ({
   id: u.id, title: u.fullName,
   body: dl([
@@ -164,7 +158,6 @@ export const auditDetails = (e, users) => ({
   ], "details")
 });
 
-/* ---------- Редактор ролей пользователя (для модального окна) ---------- */
 export function renderRoleEditor(user, roles) {
   const note = { deprecated: " (устаревшая)", draft: " (черновик)" };
   return h("form", {
@@ -180,7 +173,6 @@ export function renderRoleEditor(user, roles) {
   });
 }
 
-/* ---------- Сводка ---------- */
 export function renderStatusSummary(items, getValue, title, prefix) {
   const counts = items.reduce((acc, i) => ({ ...acc, [getValue(i)]: (acc[getValue(i)] ?? 0) + 1 }), {});
   return h("figure", {
