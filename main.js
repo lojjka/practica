@@ -7,8 +7,7 @@ import { initNav, createModal } from "./ui.js";
 
 const $ = (s) => document.querySelector(s);
 
-// ---- изменения ролей сохраняются в localStorage (данные в data.js остаются исходными) ----
-const ADMIN_ID = "u-01"; // от имени кого фиксируются изменения в журнале аудита
+const ADMIN_ID = "u-01"; 
 const KEY_ROLES = "iam-role-overrides", KEY_AUDIT = "iam-audit-extra";
 const load = (k, fallback) => { try { return JSON.parse(localStorage.getItem(k)) ?? fallback; } catch { return fallback; } };
 const persist = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* недоступно */ } };
@@ -55,7 +54,6 @@ function readFilters() {
   renderUsers();
 }
 
-// заполнение выпадающего списка отделов
 const deptSelect = $("#f-dept");
 [...new Set(users.map((u) => u.department))].sort(collator.compare).forEach((d) => {
   const o = document.createElement("option"); o.value = d; o.textContent = d; deptSelect.append(o);
@@ -96,7 +94,6 @@ function saveRoles(user, editor) {
   mount("#audit-content", renderAuditList(auditEvents, users));
 }
 
-// модальное окно
 const modal = createModal($("#modal"));
 const finders = {
   user: (id) => userDetails(users.find((u) => u.id === id), roles),
