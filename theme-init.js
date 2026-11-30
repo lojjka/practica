@@ -1,5 +1,3 @@
-// Классический скрипт (не модуль) в <head>: работает даже если модули не загрузились.
-// 1) тема применяется ДО построения DOM; 2) после загрузки DOM подключается переключатель.
 (function () {
   var root = document.documentElement, KEY = "iam-theme", THEMES = ["light", "dark", "contrast"], timer;
   var media = window.matchMedia("(prefers-color-scheme: dark)");
@@ -8,7 +6,7 @@
   var system = function () { return media.matches ? "dark" : "light"; };
 
   function apply(name) {
-    root.classList.add("theme-transition"); // плавно меняются только цвета, границы и тени
+    root.classList.add("theme-transition");
     root.setAttribute("data-theme", name);
     clearTimeout(timer);
     timer = setTimeout(function () { root.classList.remove("theme-transition"); }, 400);
@@ -30,7 +28,7 @@
     if (media.addEventListener) media.addEventListener("change", onSystem); else media.addListener(onSystem);
   });
 
-  // подсказка, если страницу открыли через file:// (ES-модули при этом блокируются браузером)
+ 
   window.addEventListener("load", function () {
     var box = document.getElementById("users-content");
     if (box && !box.firstChild) {
