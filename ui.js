@@ -1,4 +1,3 @@
-// Мобильное меню и модальное окно (focus trap, блокировка скролла)
 const FOCUSABLE = 'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
 
 export function initNav() {
@@ -46,7 +45,7 @@ export function createModal(backdrop) {
     copyBtn.textContent = "Копировать ID";
     const scrollbar = window.innerWidth - document.documentElement.clientWidth;
     document.body.style.paddingRight = scrollbar ? `${scrollbar}px` : "";
-    document.body.classList.add("modal-open"); // блокировка скролла страницы
+    document.body.classList.add("modal-open");
     backdrop.hidden = false;
     focusables()[0]?.focus();
   }
@@ -74,7 +73,6 @@ export function createModal(backdrop) {
     if (!isOpen()) return;
     if (e.key === "Escape") { e.preventDefault(); close(); return; }
     if (e.key !== "Tab") return;
-    // focus trap
     const items = focusables();
     if (!items.length) return;
     const first = items[0], last = items[items.length - 1];
