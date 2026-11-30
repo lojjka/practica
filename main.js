@@ -10,7 +10,7 @@ const $ = (s) => document.querySelector(s);
 const ADMIN_ID = "u-01"; 
 const KEY_ROLES = "iam-role-overrides", KEY_AUDIT = "iam-audit-extra";
 const load = (k, fallback) => { try { return JSON.parse(localStorage.getItem(k)) ?? fallback; } catch { return fallback; } };
-const persist = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* недоступно */ } };
+const persist = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch  };
 const overrides = load(KEY_ROLES, {});
 users.forEach((u) => {
   if (Array.isArray(overrides[u.id])) u.roleIds = overrides[u.id].filter((id) => roles.some((r) => r.id === id));
