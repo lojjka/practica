@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IAM — система управления доступами</title>
+  <script src="js/theme-init.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <header class="app-header">
+    <button class="btn btn--icon nav-toggle" id="nav-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="app-nav">
+      <span class="burger"></span>
+    </button>
+    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f46e5'/%3E%3Cpath d='M16 6l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V9z' fill='white'/%3E%3C/svg%3E"
+         alt="Логотип IAM: щит" width="32" height="32">
+    <h1>IAM — управление доступами</h1>
+    <section class="theme-controls" aria-label="Оформление">
+      <p class="field field--inline">
+        <label for="theme-select">Тема</label>
+        <select id="theme-select" class="control">
+          <option value="auto">Системная</option>
+          <option value="light">Светлая</option>
+          <option value="dark">Тёмная</option>
+          <option value="contrast">Контрастная</option>
+        </select>
+      </p>
+    </section>
+  </header>
+
+  <nav class="app-nav" id="app-nav" aria-label="Основная навигация">
+    <ul>
+      <li><a href="#users">Пользователи</a></li>
+      <li><a href="#roles">Роли и права</a></li>
+      <li><a href="#audit">Журнал аудита</a></li>
+    </ul>
+  </nav>
+  <div class="nav-overlay" id="nav-overlay"></div>
+
+  <form class="filters" id="filters" role="search" aria-label="Фильтры пользователей">
+    <p class="field">
+      <label for="f-search">Поиск</label>
+      <input id="f-search" name="query" class="control" type="search" placeholder="Имя, email, должность" autocomplete="off">
+    </p>
+    <p class="field">
+      <label for="f-dept">Отдел</label>
+      <select id="f-dept" name="dept" class="control"><option value="">Все отделы</option></select>
+    </p>
+    <p class="field">
+      <label for="f-sort">Сортировка</label>
+      <select id="f-sort" name="sort" class="control">
+        <option value="fullName:asc" selected>ФИО: А → Я</option>
+        <option value="fullName:desc">ФИО: Я → А</option>
+        <option value="lastLoginAt:desc">Вход: новые</option>
+        <option value="lastLoginAt:asc">Вход: старые</option>
+        <option value="department:asc">Отдел: А → Я</option>
+        <option value="status:asc">Статус: А → Я</option>
+      </select>
+    </p>
+    <fieldset>
+      <legend>Статус</legend>
+      <span class="check"><input type="checkbox" id="f-st-active" name="status" value="active"><label for="f-st-active">Активен</label></span>
+      <span class="check"><input type="checkbox" id="f-st-pending" name="status" value="pending"><label for="f-st-pending">Ожидает</label></span>
+      <span class="check"><input type="checkbox" id="f-st-suspended" name="status" value="suspended"><label for="f-st-suspended">Приостановлен</label></span>
+      <span class="check"><input type="checkbox" id="f-st-disabled" name="status" value="disabled"><label for="f-st-disabled">Отключён</label></span>
+    </fieldset>
+    <fieldset>
+      <legend>Вид</legend>
+      <span class="check check--radio"><input type="radio" id="f-view-table" name="view" value="table" checked><label for="f-view-table">Таблица</label></span>
+      <span class="check check--radio"><input type="radio" id="f-view-cards" name="view" value="cards"><label for="f-view-cards">Карточки</label></span>
+    </fieldset>
+    <p class="filters__actions"><button class="btn" id="f-reset" type="reset" disabled>Сбросить</button></p>
+  </form>
+
+  <main class="app-main">
+    <section id="users" aria-labelledby="users-title">
+      <h2 id="users-title">Пользователи и группы</h2>
+      <article id="users-content"></article>
+    </section>
+    <section id="roles" aria-labelledby="roles-title">
+      <h2 id="roles-title">Роли и права</h2>
+      <article id="roles-content"></article>
+    </section>
+    <section id="audit" aria-labelledby="audit-title">
+      <h2 id="audit-title">Журнал аудита</h2>
+      <article id="audit-content"></article>
+    </section>
+  </main>
+
+  <aside class="app-aside" aria-labelledby="summary-title">
+    <h2 id="summary-title">Сводка</h2>
+    <section id="summary-content"></section>
+  </aside>
+
+  <footer class="app-footer">
+    <p>© 2026 IAM Console. Учебный проект.</p>
+    <address>Служба ИБ: <a href="mailto:security@corp.example">security@corp.example</a></address>
+  </footer>
+
+  <div class="modal-backdrop" id="modal" hidden>
+    <article class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <header class="modal__header">
+        <h2 id="modal-title"></h2>
+        <button class="btn btn--icon" type="button" data-close aria-label="Закрыть окно">✕</button>
+      </header>
+      <section class="modal__body" id="modal-body"></section>
+      <footer class="modal__footer">
+        <button class="btn" id="modal-copy" type="button">Копировать ID</button>
+        <button class="btn btn--primary" id="modal-save" type="button" hidden disabled>Сохранить роли</button>
+        <button class="btn btn--primary" type="button" data-close>Закрыть</button>
+      </footer>
+    </article>
+  </div>
+</body>
+</html>
