@@ -1,4 +1,3 @@
-/* Современный CSS Reset (без универсального сброса margin/padding) */
 html { box-sizing: border-box; -webkit-text-size-adjust: 100%; }
 *, *::before, *::after { box-sizing: inherit; }
 
