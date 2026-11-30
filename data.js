@@ -1,5 +1,3 @@
-// Файл данных: система управления доступами (IAM)
-
 export const roles = [
   { id: "r-01", name: "Super Admin", description: "Полный доступ ко всем подсистемам и настройкам", status: "active", scope: "global", owner: "u-01", createdAt: "2024-01-10T09:00:00Z", updatedAt: "2026-09-12T11:30:00Z", permissions: ["*:*"], meta: { riskLevel: "high", reviewCycleDays: 30 } },
   { id: "r-02", name: "Security Auditor", description: "Просмотр журналов аудита и политик безопасности", status: "active", scope: "global", owner: "u-01", createdAt: "2024-01-10T09:20:00Z", updatedAt: "2026-08-03T14:10:00Z", permissions: ["audit:read", "policies:read", "users:read"], meta: { riskLevel: "medium", reviewCycleDays: 90 } },
